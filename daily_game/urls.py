@@ -18,13 +18,18 @@ from django.contrib import admin
 from django.urls import path, include
 from django.views.generic.base import TemplateView
 from accounts.views import get_user_profile
-from tetris_puzzdle.views import *
+from tetris_puzzdle.views import find_leaderboard, get_leaderboard
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
     path("profile/<str:username>/", get_user_profile, name="profile"),
-    path("leaderboard/<str:date>", find_leaderboard, name="leaderboard"),
+    path("leaderboard/<str:date>/", find_leaderboard, name="leaderboard"),
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path(
+        "api/leaderboard/<str:date>/",
+        get_leaderboard,
+        name="get_leaderboard",
+    ),
 ]
