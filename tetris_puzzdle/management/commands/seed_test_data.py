@@ -1,11 +1,12 @@
 import random
-from datetime import timedelta
+from datetime import timedelta, date
 from random import randint
 
 from django.contrib.auth import get_user_model
 from django.core.management import BaseCommand, CommandParser, CommandError
 from django.utils import timezone
 from tetris_puzzdle.models import DailyPuzzle, PuzzleAttempt
+
 
 class Command(BaseCommand):
     help = "Create a daily puzzle and dummy attempts for an existing user."
@@ -21,9 +22,18 @@ class Command(BaseCommand):
             required=True,
             help="Number of attempts to create.",
         )
+        parser.add_argument(
+            "--date",
+            required=True,
+            help="Number of attempts to create.",
+        )
 
     def handle(self, *args, **options):
-        puzzle_date = timezone.localdate()
+        print(timezone.localdate())
+        try:
+            puzzle_date = date.fromisoformat(options["date"])
+        except:
+            raise CommandError(f'Invalid format {options["date"]}.')
         next_day = puzzle_date + timedelta(days=1)
         dates = [puzzle_date, next_day]
         puzzle, created = DailyPuzzle.objects.get_or_create(
