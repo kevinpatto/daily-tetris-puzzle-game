@@ -11,10 +11,10 @@
 {% endblock %}
 
 {% block content %}
-    {% if leaderboard %}
+    {% if leaderboard and exists %}
         <h1>Leaderboard for {{ date }}</h1>
         <!-- Leaderboard table -->
-        <div id="leaderboard-table" data-date="{{ date|default:'' }}">
+        <div id="leaderboard-table" class="leaderboard-table-wrapper" data-date="{{ date|default:'' }}">
             <!-- The table will go here later. -->
         </div>
     {% elif valid_input %}
