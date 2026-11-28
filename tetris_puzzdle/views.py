@@ -2,11 +2,12 @@ from django.db.models import F, Window
 from django.db.models.functions import RowNumber
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 from django.utils.dateparse import parse_date
 from django.views.decorators.http import require_GET
 
-from datetime import datetime
-from .models import *
+from datetime import datetime, timedelta
+from .models import DailyPuzzle, PuzzleAttempt
 
 
 # most of this file was AI generated using duck.ai with model GPT-6 Luna
@@ -16,6 +17,7 @@ from .models import *
 def find_leaderboard(request, date):
     ## parses url ./leaderboard/<date> for date, returning None if invalid url format
     puzzle_date = parse_date(date)
+    today = timezone.localdate()
 
     ## 404 if the URL's date input is an invalid input
     if puzzle_date is None:
@@ -49,7 +51,15 @@ def find_leaderboard(request, date):
     return render(
         request,
         "leaderboard.html",
-        {"leaderboard": leaderboard, "valid_input": True, "exists": True, "date": date, },
+        {
+            "leaderboard": leaderboard,
+            "valid_input": True,
+            "exists": True,
+            "date": date,
+            "previous_date": puzzle_date - timedelta(days=1),
+            "next_date": puzzle_date + timedelta(days=1),
+            "is_today": puzzle_date == today,
+        },
     )
 
 
