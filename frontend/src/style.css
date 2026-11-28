@@ -47,6 +47,10 @@
         --accent: #a5b4fc;
         --accent-hover: #c7d2fe;
         --shadow: 0 8px 24px rgb(0 0 0 / 25%);
+        --attempt-first-day-of: #164534;
+        --attempt-repeat-day-of: #1e3a5f;
+        --attempt-first-later: #574416;
+        --attempt-repeat-later: #542d45;
     }
 }
 
@@ -225,7 +229,7 @@ a {
 }
 
 .leaderboard-table tbody tr:hover {
-    background: var(--page-bg);
+    filter: brightness(0.92);
 }
 
 .leaderboard-table .leaderboard-rank,
