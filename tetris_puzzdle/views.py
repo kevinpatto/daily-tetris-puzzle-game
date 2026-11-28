@@ -49,8 +49,7 @@ def find_leaderboard(request, date):
     return render(
         request,
         "leaderboard.html",
-        { "leaderboard": leaderboard, "exists": True, "date": date,
-        },
+        { "leaderboard": leaderboard, "valid_input": True, "exists": True, "date": date,},
     )
 
 
