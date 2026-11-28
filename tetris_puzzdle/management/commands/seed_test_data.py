@@ -16,6 +16,11 @@ class Command(BaseCommand):
             required=True,
             help="Username to attach the dummy attempts to.",
         )
+        parser.add_argument(
+            "--count",
+            required=True,
+            help="Number of attempts to create.",
+        )
 
     def handle(self, *args, **options):
         puzzle_date = timezone.localdate()
@@ -31,6 +36,7 @@ class Command(BaseCommand):
         self.stdout.write(f"Puzzle: {puzzle} (created: {created})")
 
         User = get_user_model()
+        count = options["count"]
         try:
             user = User.objects.get(username=options["username"])
         except User.DoesNotExist:
@@ -41,7 +47,7 @@ class Command(BaseCommand):
             user=user,
         ).exists()
 
-        for x in range(5):
+        for x in range(int(count)):
             attempt_date = random.choice(dates)
             attempt = PuzzleAttempt.objects.create(
                 puzzle=puzzle,
