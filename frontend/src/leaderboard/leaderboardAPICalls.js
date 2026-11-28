@@ -22,19 +22,15 @@ export async function fetchLeaderboard(date, filters = {}) {
         throw new Error(data?.error ?? `Request failed (${response.status})`);
     }
 
-    if (data === null) {
-        throw new Error("The server did not return valid JSON.");
+    if (!data || !Array.isArray(data.attempts)) {
+        throw new Error("The server returned leaderboard data in an invalid format.");
     }
 
-    if (data.attempts.isArray) {
-        return data.attempts.map((attempt) => ({
-            username: attempt.username,
-            score: attempt.score,
-            linesCleared: attempt.lines_cleared,
-            firstAttempt: attempt.first_attempt,
-            dayOf: attempt.day_of,
-        }));
-    } else {
-        throw new Error(data?.error ?? `Request failed (${response.status})`);
-    }
+    return data.attempts.map((attempt) => ({
+        username: attempt.username,
+        score: attempt.score,
+        linesCleared: attempt.lines_cleared,
+        firstAttempt: attempt.first_attempt,
+        dayOf: attempt.day_of,
+    }));
 }
