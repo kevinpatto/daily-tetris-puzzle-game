@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block content %}
-    {% if leaderboard and exists %}
+    {% if exists %}
         <h1>Leaderboard for {{ date }}</h1>
         <!-- Leaderboard table -->
         <div id="leaderboard-table" class="leaderboard-table-wrapper" data-date="{{ date|default:'' }}">
