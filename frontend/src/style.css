@@ -315,3 +315,34 @@ a {
 .leaderboard-table tbody tr.attempt-repeat-later {
     background: var(--attempt-repeat-later);
 }
+
+.leaderboard-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1rem;
+}
+
+.leaderboard-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.leaderboard-navigation a:hover {
+    border-color: var(--accent);
+    background: var(--page-bg);
+}
+
+.leaderboard-navigation a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
