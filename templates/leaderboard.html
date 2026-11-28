@@ -13,6 +13,10 @@
 {% block content %}
     {% if leaderboard %}
         <h1>Leaderboard for {{ date }}</h1>
+        <!-- Leaderboard table -->
+        <div id="leaderboard-table" data-date="{{ date|default:'' }}">
+            <!-- The table will go here later. -->
+        </div>
     {% elif valid_input %}
         <h1>No leaderboard for {{ date }}</h1>
     {% else %}
