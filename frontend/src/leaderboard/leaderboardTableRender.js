@@ -26,6 +26,16 @@ export function renderLeaderboard(container, attempts) {
     attempts.forEach((attempt, index) => {
         const row = document.createElement("tr");
 
+        if (attempt.firstAttempt && attempt.dayOf) {
+            row.classList.add("attempt-first-day-of");
+        } else if (attempt.dayOf) {
+            row.classList.add("attempt-repeat-day-of");
+        } else if (attempt.firstAttempt) {
+            row.classList.add("attempt-first-later");
+        } else {
+            row.classList.add("attempt-repeat-later");
+        }
+
         for (const value of [
             index + 1,
             attempt.username,
