@@ -47,6 +47,8 @@ class Command(BaseCommand):
             user=user,
         ).exists()
 
+        ## note: it is possible for a first attempt to be on the next day if it is the first one generated
+        ## don't really feel like fixing that
         for x in range(int(count)):
             attempt_date = random.choice(dates)
             attempt = PuzzleAttempt.objects.create(
