@@ -22,7 +22,7 @@ def find_leaderboard(request, date):
         return render(
             request,
             "leaderboard.html",
-            {"leaderboard": None, "valid_input": False},
+            {"leaderboard": None, "valid_input": False, "exists": False, },
             status=404,
         )
 
@@ -33,7 +33,7 @@ def find_leaderboard(request, date):
         return render(
             request,
             "leaderboard.html",
-            {"leaderboard": None, "valid_input": True, "date": date},
+            {"leaderboard": None, "valid_input": True, "exists": False, "date": date},
             status=404,
         )
 
@@ -49,10 +49,7 @@ def find_leaderboard(request, date):
     return render(
         request,
         "leaderboard.html",
-        {
-            "leaderboard": leaderboard,
-            "valid_input": True,
-            "date": date,
+        { "leaderboard": leaderboard, "exists": True, "date": date,
         },
     )
 
