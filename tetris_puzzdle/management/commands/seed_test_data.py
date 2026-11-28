@@ -1,3 +1,5 @@
+import random
+from datetime import timedelta
 from random import randint
 
 from django.contrib.auth import get_user_model
@@ -17,6 +19,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         puzzle_date = timezone.localdate()
+        next_day = puzzle_date + timedelta(days=1)
+        dates = [puzzle_date, next_day]
         puzzle, created = DailyPuzzle.objects.get_or_create(
             date=puzzle_date,
             defaults={
@@ -38,14 +42,15 @@ class Command(BaseCommand):
         ).exists()
 
         for x in range(5):
+            attempt_date = random.choice(dates)
             attempt = PuzzleAttempt.objects.create(
                 puzzle=puzzle,
                 user=user,
                 score=randint(0, 1000),
                 lines_cleared=randint(0,10),
                 first_attempt=is_first_attempt,
-                day_of=(puzzle.date == puzzle_date),
-                submitted_at=timezone.now(),
+                day_of=(puzzle.date == attempt_date),
+                submitted_at=attempt_date,
             )
             print("Added attempt: ", attempt)
-            is_first_attempt = False;
+            is_first_attempt = False
