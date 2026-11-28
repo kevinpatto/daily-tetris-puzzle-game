@@ -49,7 +49,7 @@ def find_leaderboard(request, date):
     return render(
         request,
         "leaderboard.html",
-        { "leaderboard": leaderboard, "valid_input": True, "exists": True, "date": date,},
+        {"leaderboard": leaderboard, "valid_input": True, "exists": True, "date": date, },
     )
 
 
@@ -96,11 +96,13 @@ def get_leaderboard(request, date, ):
             .filter(player_rank=1)
             ## uses the Window and asks only for the first attempt, which will be the best due to sorting
         )
-    elif mode not in {"all"}:  ## error if invalid input
+    elif mode not in {"all"}:
         return JsonResponse(
             {"error": "mode must be 'best', or 'all'."},
             status=400,
         )
+
+    attempts = attempts.order_by("-score", "pk")
 
     ## return as JSON, to be handled in frontend by vite
     return JsonResponse({
