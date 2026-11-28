@@ -44,4 +44,4 @@ class PuzzleAttempt(models.Model):
         ordering = ["-started_at"]
 
     def __str__(self):
-        return f"{self.user} — {self.puzzle.date} — {self.score}"
+        return f"{self.user} — {self.puzzle.date} — {self.submitted_at} — {self.score}"
