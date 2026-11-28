@@ -15,20 +15,19 @@
         <h1>Leaderboard for {{ date }}</h1>
         <!-- Leaderboard filters -->
         <div class="leaderboard-filters">
-            <label class="leaderboard-filter">
-                <input type="checkbox" data-filter="firstAttempt" checked>
-                <span>First attempts</span>
-            </label>
-
-            <label class="leaderboard-filter">
-                <input type="checkbox" data-filter="dayOf" checked>
-                <span>Day of</span>
-            </label>
             <label for="leaderboard-mode">Mode</label>
             <select id="leaderboard-mode" name="mode">
                 <option value="best">Best per player</option>
                 <option value="all">All attempts</option>
             </select>
+            <label class="leaderboard-filter">
+                <input type="checkbox" data-filter="dayOf" checked>
+                <span>Day of</span>
+            </label>
+            <label class="leaderboard-filter">
+                <input type="checkbox" data-filter="firstAttempt" checked>
+                <span>First attempts</span>
+            </label>
         </div>
         <!-- Leaderboard table -->
         <div id="leaderboard-table" class="leaderboard-table-wrapper" data-date="{{ date|default:'' }}">
