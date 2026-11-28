@@ -3,9 +3,7 @@ import { fetchLeaderboard } from "./leaderboardAPICalls.js";
 import { renderLeaderboard } from "./leaderboardTableRender.js";
 
 const leaderboardElement = document.querySelector("#leaderboard-table");
-const firstAttemptFilter = document.querySelector(
-    '[data-filter="firstAttempt"]',
-);
+const firstAttemptFilter = document.querySelector('[data-filter="firstAttempt"]');
 const dayOfFilter = document.querySelector('[data-filter="dayOf"]');
 const modeFilter = document.querySelector("#leaderboard-mode");
 const leaderboardDate = leaderboardElement?.dataset.date;
