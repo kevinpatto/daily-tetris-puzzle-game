@@ -1,5 +1,7 @@
 import "./style.css";
-import "./leaderboardTable.js";
+if (document.querySelector("#leaderboard-table")) {
+    import("./leaderboardTable.js");
+}
 import { initThemeToggle } from "./themeButton.js";
 
 initThemeToggle();
