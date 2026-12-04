@@ -3,7 +3,7 @@ from datetime import date
 from django.core.management import BaseCommand, CommandError
 from django.db import transaction
 
-from tetris_puzzdle.models import DailyPuzzle, PuzzleAttempt
+from website.models import DailyPuzzle, PuzzleAttempt
 
 
 class Command(BaseCommand):

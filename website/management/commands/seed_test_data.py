@@ -5,7 +5,7 @@ from random import randint
 from django.contrib.auth import get_user_model
 from django.core.management import BaseCommand, CommandParser, CommandError
 from django.utils import timezone
-from tetris_puzzdle.models import DailyPuzzle, PuzzleAttempt
+from website.models import DailyPuzzle, PuzzleAttempt
 
 
 class Command(BaseCommand):
