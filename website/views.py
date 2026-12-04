@@ -18,7 +18,34 @@ def find_leaderboard(request, date):
     ## parses url ./leaderboard/<date> for date, returning None if invalid url format
     puzzle_date = parse_date(date)
     today = timezone.localdate()
+    puzzle_check = check_puzzle_existence(request, puzzle_date)
 
+    if puzzle_check is not None:
+        return puzzle_check
+
+    ## order does not really matter
+    leaderboard = (
+        PuzzleAttempt.objects
+        .filter(puzzle__date=puzzle_date)
+        .select_related("user")
+        .order_by("-score", "pk")
+    )
+    ## returns the leaderboard's information for the page to use in title
+    return render(
+        request,
+        "leaderboard.html",
+        {
+            "leaderboard": leaderboard,
+            "valid_input": True,
+            "exists": True,
+            "date": date,
+            "previous_date": puzzle_date - timedelta(days=1),
+            "next_date": puzzle_date + timedelta(days=1),
+            "is_today": puzzle_date == today,
+        },
+    )
+
+def check_puzzle_existence(request, puzzle_date):
     ## 404 if the URL's date input is an invalid input
     if puzzle_date is None:
         return render(
@@ -35,33 +62,11 @@ def find_leaderboard(request, date):
         return render(
             request,
             "leaderboard.html",
-            {"leaderboard": None, "valid_input": True, "exists": False, "date": date},
+            {"leaderboard": None, "valid_input": True, "exists": False, "date": puzzle_date, },
             status=404,
         )
 
-    ## order does not really matter
-    leaderboard = (
-        PuzzleAttempt.objects
-        .filter(puzzle__date=puzzle_date)
-        .select_related("user")
-        .order_by("-score", "pk")
-    )
-
-    ## returns the leaderboard's information for the page to use in title
-    return render(
-        request,
-        "leaderboard.html",
-        {
-            "leaderboard": leaderboard,
-            "valid_input": True,
-            "exists": True,
-            "date": date,
-            "previous_date": puzzle_date - timedelta(days=1),
-            "next_date": puzzle_date + timedelta(days=1),
-            "is_today": puzzle_date == today,
-        },
-    )
-
+    return None
 
 ## get_leaderboard works as an API call for vite
 ## format:  /api/leaderboard/<date>/?first_attempt=(0,1)&day_of=(0,1)&mode=(best,all)
