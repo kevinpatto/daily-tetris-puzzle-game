@@ -20,7 +20,4 @@
     <orderEntry type="jdk" jdkName="~\Downloads\workspaces\daily-tetris-puzzle-game\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
-  <component name="TemplatesService">
-    <option name="TEMPLATE_CONFIGURATION" value="Django" />
-  </component>
 </module>
