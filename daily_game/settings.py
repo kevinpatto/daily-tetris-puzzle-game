@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'website.apps.WebsiteConfig',
     'accounts',
+    'tetris_game',
     'django_vite',
 ]
 
