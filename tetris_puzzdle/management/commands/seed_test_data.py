@@ -19,19 +19,20 @@ class Command(BaseCommand):
         )
         parser.add_argument(
             "--count",
-            required=True,
+            required=False,
             help="Number of attempts to create.",
+            default=5,
         )
         parser.add_argument(
             "--date",
-            required=True,
-            help="Number of attempts to create.",
+            required=False,
+            help="Date to create the dummy attempts (YYYY-MM-DD).",
+            default=timezone.localdate(),
         )
 
     def handle(self, *args, **options):
-        print(timezone.localdate())
         try:
-            puzzle_date = date.fromisoformat(options["date"])
+            puzzle_date = options["date"]
         except:
             raise CommandError(f'Invalid format {options["date"]}.')
         next_day = puzzle_date + timedelta(days=1)
