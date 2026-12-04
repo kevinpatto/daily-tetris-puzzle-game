@@ -1,0 +1,21 @@
+<!-- templates/game.html -->
+{% extends "base.html" %}
+
+<!-- title set to game's date, or "Invalid Game" if URL is invalid -->
+{% block title %}
+    {% if valid_input %}
+        {{ date }}
+    {% else %}
+        Invalid Game
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% if exists %}
+        <h1>Game for {{ date }}</h1>
+    {% elif valid_input %}
+        <h1>No leaderboard for {{ date }}</h1>
+    {% else %}
+        <h1>Date entered incorrectly. Use YYYY-MM-DD format.</h1>
+    {% endif %}
+{% endblock %}
