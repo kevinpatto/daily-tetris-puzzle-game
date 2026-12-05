@@ -6,8 +6,7 @@ from django.db import models
 ## model for daily puzzles.
 class DailyPuzzle(models.Model):
     date = models.DateField(unique=True) ## unique date of puzzle, every day can only have one puzzle
-    starting_board = models.JSONField(default=list) ## setup of puzzle as JSON
-    piece_sequence = models.JSONField(default=list) ## piece sequence as JSON
+    game_info = models.JSONField(default=list) ## info on game setup stored as JSON file
     created_at = models.DateTimeField(auto_now_add=True) ## time puzzle was created
 
     class Meta:
