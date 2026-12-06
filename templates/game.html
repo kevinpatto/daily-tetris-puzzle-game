@@ -13,6 +13,9 @@
 {% block content %}
     {% if exists %}
         <h1>Game for {{ date }}</h1>
+        <div id="tetris-game">
+            {{ game_info|json_script:"game-info" }}
+        </div>
     {% elif valid_input %}
         <h1>No leaderboard for {{ date }}</h1>
     {% else %}
