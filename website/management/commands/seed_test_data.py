@@ -40,8 +40,7 @@ class Command(BaseCommand):
         puzzle, created = DailyPuzzle.objects.get_or_create(
             date=puzzle_date,
             defaults={
-                "starting_board": [],
-                "piece_sequence": [],
+                "game_info": [],
             },
         )
         self.stdout.write(f"Puzzle: {puzzle} (created: {created})")
