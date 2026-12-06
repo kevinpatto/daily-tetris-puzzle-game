@@ -9,10 +9,6 @@ from django.core.management import BaseCommand, CommandParser, CommandError
 from django.utils import timezone
 from website.models import DailyPuzzle, PuzzleAttempt
 
-json_path = Path(__file__).parent / "testgame.json"
-
-with json_path.open(encoding="utf-8") as file:
-    data = json.load(file)
 
 class Command(BaseCommand):
     help = "Create a daily puzzle and dummy attempts for an existing user."
@@ -39,7 +35,7 @@ class Command(BaseCommand):
             "--gamefile",
             required=False,
             help="JSON file for game.",
-            default=data,
+            default="testgame.json",
         )
 
     def handle(self, *args, **options):
@@ -47,12 +43,22 @@ class Command(BaseCommand):
             puzzle_date = options["date"]
         except:
             raise CommandError(f'Invalid format {options["date"]}.')
+
+        json_path = Path(__file__).parent / options["gamefile"]
+        try:
+            with json_path.open(encoding="utf-8") as file:
+                data = json.load(file)
+        except:
+            raise FileNotFoundError(f'File {json_path} not found.')
+
+        if data is None:
+            data = []
         next_day = puzzle_date + timedelta(days=1)
         dates = [puzzle_date, next_day]
         puzzle, created = DailyPuzzle.objects.get_or_create(
             date=puzzle_date,
             defaults={
-                "game_info": [],
+                "game_info": data,
             },
         )
         self.stdout.write(f"Puzzle: {puzzle} (created: {created})")
@@ -77,7 +83,7 @@ class Command(BaseCommand):
                 puzzle=puzzle,
                 user=user,
                 score=randint(0, 1000),
-                lines_cleared=randint(0,10),
+                lines_cleared=randint(0, 10),
                 first_attempt=is_first_attempt,
                 day_of=(puzzle.date == attempt_date),
                 submitted_at=attempt_date,
