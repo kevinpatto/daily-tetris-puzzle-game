@@ -1,5 +1,7 @@
 import random
-from datetime import timedelta, date
+import json
+from pathlib import Path
+from datetime import timedelta
 from random import randint
 
 from django.contrib.auth import get_user_model
@@ -7,6 +9,10 @@ from django.core.management import BaseCommand, CommandParser, CommandError
 from django.utils import timezone
 from website.models import DailyPuzzle, PuzzleAttempt
 
+json_path = Path(__file__).parent / "testgame.json"
+
+with json_path.open(encoding="utf-8") as file:
+    data = json.load(file)
 
 class Command(BaseCommand):
     help = "Create a daily puzzle and dummy attempts for an existing user."
@@ -28,6 +34,12 @@ class Command(BaseCommand):
             required=False,
             help="Date to create the dummy attempts (YYYY-MM-DD).",
             default=timezone.localdate(),
+        )
+        parser.add_argument(
+            "--gamefile",
+            required=False,
+            help="JSON file for game.",
+            default=data,
         )
 
     def handle(self, *args, **options):
