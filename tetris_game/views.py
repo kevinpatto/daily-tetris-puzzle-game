@@ -15,12 +15,12 @@ def find_game(request, date):
     if puzzle_check is not None:
         return puzzle_check
 
+    puzzle = DailyPuzzle.objects.get(date=puzzle_date)
     return render(
         request,
         "game.html",
         {
-            "board": DailyPuzzle.starting_board,
-            "sequence": DailyPuzzle.piece_sequence,
+            "game_info": puzzle.game_info,
             "valid_input": True,
             "exists": True,
             "date": date,
