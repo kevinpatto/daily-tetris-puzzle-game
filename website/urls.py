@@ -13,12 +13,12 @@ urlpatterns = [
         name="get_leaderboard",
     ),
     path(
-        "api/game/<str:date>/",
+        "api/attempts/<str:date>/",
         get_attempt,
         name="get_attempt",
     ),
     path(
-        "api/game/<str:date>/",
+        "api/attempts/<str:date>/",
         post_attempt,
         name="post_attempt",
     )
