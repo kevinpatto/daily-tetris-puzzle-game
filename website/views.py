@@ -20,7 +20,7 @@ def find_leaderboard(request, date):
     ## parses url ./leaderboard/<date> for date, returning None if invalid url format
     puzzle_date = parse_date(date)
     today = timezone.localdate()
-    puzzle_check = check_puzzle_existence(request, puzzle_date)
+    puzzle_check = check_puzzle_existence(request, puzzle_date, "leaderboard.html")
 
     if puzzle_check is not None:
         return puzzle_check
@@ -48,12 +48,12 @@ def find_leaderboard(request, date):
     )
 
 
-def check_puzzle_existence(request, puzzle_date):
+def check_puzzle_existence(request, puzzle_date, return_template):
     ## 404 if the URL's date input is an invalid input
     if puzzle_date is None:
         return render(
             request,
-            "leaderboard.html",
+            return_template,
             {"leaderboard": None, "valid_input": False, "exists": False, },
             status=404,
         )
@@ -64,7 +64,7 @@ def check_puzzle_existence(request, puzzle_date):
     if not puzzle_exists:
         return render(
             request,
-            "leaderboard.html",
+            return_template,
             {"leaderboard": None, "valid_input": True, "exists": False, "date": puzzle_date, },
             status=404,
         )
