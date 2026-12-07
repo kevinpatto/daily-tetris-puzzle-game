@@ -10,16 +10,17 @@ Django, bcrypt, django-vite
 
 ## Prerequisites
 
-Django 6.1.3, npm
+Django 6.1.3, npm, Python 3.14.5 (or latest version)
 
 ## Installation
 
 1. Download .zip from GitHub project.
 2. Extract files into directory ```~/daily-tetris-puzzle-game-main```.
 3. Open CLI in project directory ```~/daily-tetris-puzzle-game-main/daily-tetris-puzzle-game-main```. (this guide will only include instructions for Windows)
-4. Type in ```py manage.py migrate``` to initialize database.
-5. You can now visit the website on your browser at http://127.0.0.1:8000.
-6. Please refer to the configuration section to create an admin account.
+4. Run command ```py manage.py migrate``` to initialize database.
+5. Run command ```py manage.py runserver```
+5. Open a new shell, navigate to ```daily-tetris-puzzle-game-main/frontend/``` then run ```npm install```
+6. Run command ```npm run dev``` to launch frontend.
 
 ## Configuration
 
