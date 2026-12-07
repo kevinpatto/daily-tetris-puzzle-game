@@ -43,9 +43,11 @@ const shapes = [
     ],
 ]
 
-class Piece {
+export class Piece {
     constructor(num) {
         this.num = num
         this.shape = shapes[num]
+        this.row = 0
+        this.col = 3
     }
 }
