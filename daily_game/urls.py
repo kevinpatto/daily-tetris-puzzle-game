@@ -24,4 +24,5 @@ urlpatterns = [
     path("accounts/", include("django.contrib.auth.urls")),
     path("profile/<str:username>/", get_user_profile, name="profile"),
     path("", include("website.urls")),
+    path("game/", include("tetris_game.urls")),
 ]
