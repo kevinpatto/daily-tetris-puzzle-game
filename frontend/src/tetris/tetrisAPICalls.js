@@ -22,7 +22,7 @@ export async function fetchAttempt(date) {
     return data.attempt;
 }
 
-export async function saveAttempt(date, attemptData) {
+export async function saveAttempt(date, attemptData, { keepalive = false } = {}) {
     const csrfToken = document.querySelector(
         '#csrf-token-form input[name="csrfmiddlewaretoken"]',
     )?.value;
@@ -36,6 +36,7 @@ export async function saveAttempt(date, attemptData) {
         {
             method: "POST",
             credentials: "same-origin",
+            keepalive,
             headers: {
                 Accept: "application/json",
                 "Content-Type": "application/json",
