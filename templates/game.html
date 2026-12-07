@@ -12,8 +12,17 @@
 
 {% block content %}
     {% if exists %}
-        <h1>Game for {{ date }}</h1>
-        <!-- navigates to different days -->
+        <form id="csrf-token-form" hidden>
+            {% csrf_token %}
+        </form>
+
+        <div id="tetris-game" data-date="{{ date|default:'' }}">
+            {{ game_info|json_script:"game-info" }}
+            <div id="game-container">
+                <!-- tetris game goes here-->
+            </div>
+        </div>
+        <!-- reused navigation from leaderboard -->
         <nav class="leaderboard-navigation" aria-label="Game dates">
             <a href="{% url 'game' previous_date|date:'Y-m-d' %}">
                 Previous day
@@ -25,17 +34,6 @@
                 </a>
             {% endif %}
         </nav>
-
-        <form id="csrf-token-form" hidden>
-            {% csrf_token %}
-        </form>
-
-        <div id="tetris-game" data-date="{{ date|default:'' }}">
-            {{ game_info|json_script:"game-info" }}
-            <div id="game-container">
-
-            </div>
-        </div>
     {% elif valid_input %}
         <h1>No game for {{ date }}</h1>
     {% else %}
