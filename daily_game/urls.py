@@ -16,10 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic.base import TemplateView
 from accounts.views import get_user_profile
-from website.views import find_leaderboard, get_leaderboard
-from tetris_game.views import find_game
 
 urlpatterns = [
     path('admin/', admin.site.urls),
