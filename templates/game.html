@@ -32,6 +32,9 @@
 
         <div id="tetris-game" data-date="{{ date|default:'' }}">
             {{ game_info|json_script:"game-info" }}
+            <div id="game-container">
+
+            </div>
         </div>
     {% elif valid_input %}
         <h1>No game for {{ date }}</h1>
