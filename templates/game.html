@@ -16,7 +16,7 @@
         <form id="csrf-token-form" hidden>
             {% csrf_token %}
         </form>
-        <div id="tetris-game">
+        <div id="tetris-game" data-date="{{ date|default:'' }}">
             {{ game_info|json_script:"game-info" }}
         </div>
     {% elif valid_input %}
