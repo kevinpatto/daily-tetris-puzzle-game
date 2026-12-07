@@ -1,3 +1,5 @@
+import json
+
 from django.db.models import F, Window
 from django.db.models.functions import RowNumber
 from django.http import JsonResponse
@@ -45,6 +47,7 @@ def find_leaderboard(request, date):
         },
     )
 
+
 def check_puzzle_existence(request, puzzle_date):
     ## 404 if the URL's date input is an invalid input
     if puzzle_date is None:
@@ -68,9 +71,10 @@ def check_puzzle_existence(request, puzzle_date):
 
     return None
 
-## get_leaderboard works as an API call for vite
+
+## get_leaderboard works as an API call for Vite
 ## format:  /api/leaderboard/<date>/?first_attempt=(0,1)&day_of=(0,1)&mode=(best,all)
-## essentially, this will get called anytime after a user changes a filter. django handles the sorting and filtering, vite handles the rendering
+## essentially, this will get called anytime after a user changes a filter. django handles the sorting and filtering, Vite handles the rendering
 @require_GET
 def get_leaderboard(request, date, ):
     ## get puzzle by YYYY-MM-DD format, return error if invalid input
@@ -119,7 +123,7 @@ def get_leaderboard(request, date, ):
 
     attempts = attempts.order_by("-score", "pk")
 
-    ## return as JSON, to be handled in frontend by vite
+    ## return as JSON, to be handled in frontend by Vite
     return JsonResponse({
         "date": puzzle_date.isoformat(),
         "mode": mode,
@@ -133,4 +137,5 @@ def get_leaderboard(request, date, ):
             }
             for attempt in attempts
         ],
-    })
+    }, status=200)
+
