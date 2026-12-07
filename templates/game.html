@@ -13,6 +13,9 @@
 {% block content %}
     {% if exists %}
         <h1>Game for {{ date }}</h1>
+        <form id="csrf-token-form" hidden>
+            {% csrf_token %}
+        </form>
         <div id="tetris-game">
             {{ game_info|json_script:"game-info" }}
         </div>
