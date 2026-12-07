@@ -1,6 +1,6 @@
 export async function fetchAttempt(date) {
     const response = await fetch(
-        `/api/game/${encodeURIComponent(date)}/`,
+        `/api/attempts/${encodeURIComponent(date)}/`,
         {
             method: "GET",
             headers: {
