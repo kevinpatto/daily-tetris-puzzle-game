@@ -1,7 +1,7 @@
 /* entirely generated from GPT-6 Luna, TODO: review */
 
-import { fetchAttempt, saveAttempt } from "./tetrisAPICalls.js";
-import { createGameUI, renderBoard, renderMessage, renderStats } from "./tetrisRender.js";
+import {fetchAttempt, saveAttempt} from "./tetrisAPICalls.js";
+import {createGameUI, renderBoard, renderMessage, renderStats} from "./tetrisRender.js";
 import {
     BOARD_COLS,
     BOARD_ROWS,
@@ -97,9 +97,9 @@ async function initializeGame() {
     spawnNextPiece();
 
     if (!activePiece && !gameOver) {
-        finishGame("Game over.");
+        await endGame("Game over.");
         return;
-    }
+    }``
 
     renderAll();
     startGravity();
@@ -150,7 +150,7 @@ async function initializeGame() {
     function renderAll() {
         renderBoard(ui.cells, board, activePiece);
         renderStats(
-            { score, linesCleared, sequenceCount },
+            {score, linesCleared, sequenceCount},
             ui,
         );
     }
@@ -174,7 +174,8 @@ async function initializeGame() {
 
     async function lockActivePiece() {
         if (!activePiece || !lockPiece(board, activePiece)) {
-            finishGame("Game over.");
+            activePiece = null;
+            await endGame("Game over.");
             return;
         }
 
@@ -209,7 +210,7 @@ async function initializeGame() {
         }
 
         if (!spawnNextPiece()) {
-            finishGame("Game over.");
+            await endGame("Game over.");
             return;
         }
 
@@ -261,7 +262,7 @@ async function initializeGame() {
         }
     }
 
-    async function saveProgress(completed, { keepalive = false } = {}) {
+    async function saveProgress(completed, {keepalive = false} = {}) {
         const lockedPieceCount = activePiece
             ? sequenceCount - 1
             : sequenceCount;
@@ -275,7 +276,7 @@ async function initializeGame() {
                 lines_cleared: linesCleared,
                 completed,
             },
-            { keepalive },
+            {keepalive},
         );
     }
 
@@ -286,7 +287,7 @@ async function initializeGame() {
 
         // The active piece is intentionally not included in the saved board.
         // Rewinding the count lets the next page load respawn that same piece.
-        void saveProgress(false, { keepalive: true }).catch((error) => {
+        void saveProgress(false, {keepalive: true}).catch((error) => {
             console.error("Close-time save failed:", error);
         });
     }
@@ -299,5 +300,16 @@ async function initializeGame() {
         window.removeEventListener("pagehide", handlePageHide);
         renderAll();
         renderMessage(ui.message, message);
+    }
+
+    async function endGame(message) {
+        try {
+            await saveProgress(true);
+        } catch (error) {
+            console.error("Could not save game-over state:", error);
+            renderMessage(ui.message, `${message} Progress could not be saved.`);
+        }
+
+        finishGame(message);
     }
 }
