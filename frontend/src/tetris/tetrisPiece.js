@@ -45,8 +45,11 @@ const shapes = [
 
 export class Piece {
     constructor(num) {
+        if (!Number.isInteger(num) || num < 1 || num > shapes.length) {
+            throw new RangeError(`Invalid piece ID: ${num}`);
+        }
         this.num = num
-        this.shape = shapes[num]
+        this.shape = shapes[num - 1]
         this.row = 0
         this.col = 3
     }
