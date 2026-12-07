@@ -17,7 +17,7 @@
             {{ game_info|json_script:"game-info" }}
         </div>
     {% elif valid_input %}
-        <h1>No leaderboard for {{ date }}</h1>
+        <h1>No game for {{ date }}</h1>
     {% else %}
         <h1>Date entered incorrectly. Use YYYY-MM-DD format.</h1>
     {% endif %}
