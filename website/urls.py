@@ -2,7 +2,7 @@ from django.urls import path
 from django.views.generic.base import TemplateView
 
 from .views import find_leaderboard, get_leaderboard
-from tetris_game.views import get_attempt, post_attempt
+from tetris_game.views import get_attempt, post_attempt, attempt_api
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
@@ -14,12 +14,7 @@ urlpatterns = [
     ),
     path(
         "api/attempts/<str:date>/",
-        get_attempt,
-        name="get_attempt",
+        attempt_api,
+        name="attempt_api",
     ),
-    path(
-        "api/attempts/<str:date>/",
-        post_attempt,
-        name="post_attempt",
-    )
 ]
