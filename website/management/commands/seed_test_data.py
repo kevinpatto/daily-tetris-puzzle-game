@@ -88,6 +88,7 @@ class Command(BaseCommand):
                 first_attempt=is_first_attempt,
                 day_of=(puzzle.date == attempt_date),
                 submitted_at=attempt_date,
+                completed=True,
             )
             print("Added attempt: ", attempt)
             is_first_attempt = False
