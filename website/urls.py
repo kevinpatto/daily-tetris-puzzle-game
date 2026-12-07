@@ -1,9 +1,8 @@
-from django.contrib import admin
-from django.urls import path, include
+from django.urls import path
 from django.views.generic.base import TemplateView
-from accounts.views import get_user_profile
+
 from website.views import find_leaderboard, get_leaderboard
-from tetris_game.views import find_game
+from tetris_game.views import find_game, get_attempt, post_attempt
 
 urlpatterns = [
     path("leaderboard/<str:date>/", find_leaderboard, name="leaderboard"),
@@ -16,6 +15,12 @@ urlpatterns = [
     ),
     path(
         "api/game/<str:date>/",
-
+        get_attempt,
+        name="get_attempt",
+    ),
+    path(
+        "api/game/<str:date>/",
+        post_attempt,
+        name="post_attempt",
     )
 ]
