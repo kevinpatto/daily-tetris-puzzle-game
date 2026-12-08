@@ -19,8 +19,8 @@ Django 6.1.3, npm, Python 3.14.5 (or latest version)
 3. Open CLI in project directory ```~/daily-tetris-puzzle-game-main/daily-tetris-puzzle-game-main```. (this guide will only include instructions for Windows)
 4. Run command ```py manage.py migrate``` to initialize database.
 5. Run command ```py manage.py runserver```
-5. Open a new shell, navigate to ```daily-tetris-puzzle-game-main/frontend/``` then run ```npm install```
-6. Run command ```npm run dev``` to launch frontend.
+6. Open a new shell, navigate to ```daily-tetris-puzzle-game-main/frontend/``` then run ```npm install```
+7. Run command ```npm run dev``` to launch frontend.
 
 ## Configuration
 
