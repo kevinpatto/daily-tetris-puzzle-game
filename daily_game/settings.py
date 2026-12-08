@@ -36,8 +36,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'tetris_puzzdle.apps.WebsiteConfig',
+    'website.apps.WebsiteConfig',
     'accounts',
+    'tetris_game',
     'django_vite',
 ]
 

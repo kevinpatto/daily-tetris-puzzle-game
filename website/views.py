@@ -1,3 +1,5 @@
+import json
+
 from django.db.models import F, Window
 from django.db.models.functions import RowNumber
 from django.http import JsonResponse
@@ -18,26 +20,10 @@ def find_leaderboard(request, date):
     ## parses url ./leaderboard/<date> for date, returning None if invalid url format
     puzzle_date = parse_date(date)
     today = timezone.localdate()
+    puzzle_check = check_puzzle_existence(request, puzzle_date, "leaderboard.html")
 
-    ## 404 if the URL's date input is an invalid input
-    if puzzle_date is None:
-        return render(
-            request,
-            "leaderboard.html",
-            {"leaderboard": None, "valid_input": False, "exists": False, },
-            status=404,
-        )
-
-    ## check if puzzle with URL's date exists
-    puzzle_exists = DailyPuzzle.objects.filter(date=puzzle_date).exists()
-    ## 404 if URl's date is valid, but no leaderboard for that day
-    if not puzzle_exists:
-        return render(
-            request,
-            "leaderboard.html",
-            {"leaderboard": None, "valid_input": True, "exists": False, "date": date},
-            status=404,
-        )
+    if puzzle_check is not None:
+        return puzzle_check
 
     ## order does not really matter
     leaderboard = (
@@ -46,7 +32,6 @@ def find_leaderboard(request, date):
         .select_related("user")
         .order_by("-score", "pk")
     )
-
     ## returns the leaderboard's information for the page to use in title
     return render(
         request,
@@ -63,9 +48,33 @@ def find_leaderboard(request, date):
     )
 
 
-## get_leaderboard works as an API call for vite
+def check_puzzle_existence(request, puzzle_date, return_template):
+    ## 404 if the URL's date input is an invalid input
+    if puzzle_date is None:
+        return render(
+            request,
+            return_template,
+            {"leaderboard": None, "valid_input": False, "exists": False, },
+            status=404,
+        )
+
+    ## check if puzzle with URL's date exists
+    puzzle_exists = DailyPuzzle.objects.filter(date=puzzle_date).exists()
+    ## 404 if URl's date is valid, but no leaderboard for that day
+    if not puzzle_exists:
+        return render(
+            request,
+            return_template,
+            {"leaderboard": None, "valid_input": True, "exists": False, "date": puzzle_date, },
+            status=404,
+        )
+
+    return None
+
+
+## get_leaderboard works as an API call for Vite
 ## format:  /api/leaderboard/<date>/?first_attempt=(0,1)&day_of=(0,1)&mode=(best,all)
-## essentially, this will get called anytime after a user changes a filter. django handles the sorting and filtering, vite handles the rendering
+## essentially, this will get called anytime after a user changes a filter. django handles the sorting and filtering, Vite handles the rendering
 @require_GET
 def get_leaderboard(request, date, ):
     ## get puzzle by YYYY-MM-DD format, return error if invalid input
@@ -114,7 +123,7 @@ def get_leaderboard(request, date, ):
 
     attempts = attempts.order_by("-score", "pk")
 
-    ## return as JSON, to be handled in frontend by vite
+    ## return as JSON, to be handled in frontend by Vite
     return JsonResponse({
         "date": puzzle_date.isoformat(),
         "mode": mode,
@@ -128,4 +137,5 @@ def get_leaderboard(request, date, ):
             }
             for attempt in attempts
         ],
-    })
+    }, status=200)
+

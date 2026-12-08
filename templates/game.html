@@ -1,0 +1,42 @@
+<!-- templates/game.html -->
+{% extends "base.html" %}
+
+<!-- title set to game's date, or "Invalid Game" if URL is invalid -->
+{% block title %}
+    {% if valid_input %}
+        {{ date }}
+    {% else %}
+        Invalid Game
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% if exists %}
+        <form id="csrf-token-form" hidden>
+            {% csrf_token %}
+        </form>
+
+        <div id="tetris-game" data-date="{{ date|default:'' }}">
+            {{ game_info|json_script:"game-info" }}
+            <div id="game-container">
+                <!-- tetris game goes here-->
+            </div>
+        </div>
+        <!-- reused navigation from leaderboard -->
+        <nav class="leaderboard-navigation" aria-label="Game dates">
+            <a href="{% url 'game' previous_date|date:'Y-m-d' %}">
+                Previous day
+            </a>
+
+            {% if not is_today %}
+                <a href="{% url 'game' next_date|date:'Y-m-d' %}">
+                    Next day
+                </a>
+            {% endif %}
+        </nav>
+    {% elif valid_input %}
+        <h1>No game for {{ date }}</h1>
+    {% else %}
+        <h1>Date entered incorrectly. Use YYYY-MM-DD format.</h1>
+    {% endif %}
+{% endblock %}
