@@ -32,4 +32,4 @@ Type ```py manage.py runserver``` while in the project's directory in your CLI. 
 
 ## Known limitations
 
-Frontend not developed yet, will have to decide what to use next sprint. This sprint only implemented the log in system, models are incomplete. The frontend will most likely not be from Django, and the Django server itself will be converted into an API.
+Only a development-level MVP, not ready for production. Still needs automatic puzzle generation & daily update. 
